@@ -1,6 +1,6 @@
 // 生成密钥
 const gv = require('../globalVarible');
-const decrypt = require('./common/decrypt');
+const decodeRsBase64 = require('./common/decodeRsBase64');
 const logger = require('@utils/logger');
 const numToNumarr4 = require('./common/numToNumarr4');
 const { runTaskByUid } = require('./common/runTask');
@@ -61,7 +61,7 @@ function genKeys(ans, step = 2) {
 }
 
 exports.init = function() {
-  const cdArr = decrypt(gv.ts.cd);
+  const cdArr = decodeRsBase64(gv.ts.cd);
   const start = 2;
   const end = (cdArr[0] << 8 | cdArr[1]) + start;
   const one = parse(cdArr.slice(start, end));

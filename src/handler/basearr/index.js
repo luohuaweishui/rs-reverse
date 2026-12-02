@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const numarrEncrypt = require('../parser/common/numarrEncrypt');
+const huffmanCompress = require('../parser/common/huffmanCompress');
 const { simpleDecrypt, simpleEncrypt } = require('@utils/simpleCrypt');
 const logger = require('@utils/logger');
 
@@ -23,7 +23,7 @@ const modMap = fs.readdirSync(__dirname)
 function getBasearr(func, config, deep = 0) {
   if (deep >= 1000) throw new Error('生成cookie尝试次数过多')
   const basearr = func(config);
-  if (func.encryptLens && numarrEncrypt(basearr).length !== func.encryptLens) return getBasearr(func, config, deep + 1);
+  if (func.encryptLens && huffmanCompress(basearr).length !== func.encryptLens) return getBasearr(func, config, deep + 1);
   return basearr;
 }
 

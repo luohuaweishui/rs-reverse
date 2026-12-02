@@ -1,6 +1,7 @@
+// 使用瑞数自定义字符表将字符串解码为字节数组；不执行密码学解密。
 const gv = require('@src/handler/globalVarible');
 
-module.exports = function(str) {
+module.exports = function decodeRsBase64(str) {
   const [data1, data2, data3, data4, data5, data6] = gv.decryptKeys;
   const ans = []
   for(let i = 0; i < str.length; i += 4) {

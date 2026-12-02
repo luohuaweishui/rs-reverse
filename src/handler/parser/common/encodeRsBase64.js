@@ -1,8 +1,8 @@
-// 将数字数组加密成字符串，即最终的cookie
+// 使用瑞数自定义字符表进行 Base64 类编码，保留原有尾部编码行为。
 const gv = require('@src/handler/globalVarible');
 const string2ascii = require('./string2ascii');
 
-module.exports = function(numarr, keys) {
+module.exports = function encodeRsBase64(numarr, keys) {
   if (typeof numarr === 'string') {
     numarr = string2ascii(numarr);
   }

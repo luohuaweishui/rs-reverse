@@ -64,8 +64,8 @@ const parseBlock = (item, id) => {
         next(value(val, oper, 2, '0')),
         next(value(val, oper, 2, '0')),
         next(value(val, oper, 1, 'window.document.hidden')),
-        next(value(val, oper, 8, 'encryptMode2(decrypt(ascii2string(gv.keys[22])), numarrAddTime(gv.keys[16])[0])')),
-        next(value(val, oper, 2, '+decode(decrypt(ascii2string(gv.keys[22])))')),
+        next(value(val, oper, 8, 'aesCbcDecrypt(decodeRsBase64(ascii2string(gv.keys[22])), numarrAddTime(gv.keys[16])[0])')),
+        next(value(val, oper, 2, '+decode(decodeRsBase64(ascii2string(gv.keys[22])))')),
       ];
       break;
     case 5:

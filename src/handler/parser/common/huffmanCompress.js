@@ -1,4 +1,4 @@
-function getTree() {
+function buildHuffmanTree() {
   let arr = [];
   for (let i = 1; i < 255; i++) {
     arr.push({
@@ -35,7 +35,7 @@ function getTree() {
   return arr[0];
 }
 
-function getKey(arr) {
+function getPaddingPrefix(arr) {
   for (let idx in arr) {
     if (arr[idx].val >= 8) {
       return arr[idx].key >> arr[idx].val - 8;
@@ -43,33 +43,33 @@ function getKey(arr) {
   }
 }
 
-function getEncryptConfig(tree, config = {key: 0, val: 0}, arr = []) {
-  // 返回用于加密的配置数组
+function buildHuffmanCodebook(tree, config = {key: 0, val: 0}, arr = []) {
+  // 构建固定权重的霍夫曼码表和尾部填充前缀。
   if (tree.idx === undefined) {
-    getEncryptConfig(tree.first, {
+    buildHuffmanCodebook(tree.first, {
       key: config.key << 1,
       val: config.val + 1
     }, arr);
-    getEncryptConfig(tree.second, {
+    buildHuffmanCodebook(tree.second, {
       key: (config.key << 1) + 1,
       val: config.val + 1
     }, arr)
   } else {
     arr[tree.idx] = config;
   }
-  return [arr, getKey(arr)];
+  return [arr, getPaddingPrefix(arr)];
 }
 
-let encryptConfig = undefined;
+let huffmanCodebook = undefined;
 
-module.exports = function (numarr) {
-  // 对数字数组加密并返回加密后数组
-  if (!encryptConfig) encryptConfig = getEncryptConfig(getTree());
+module.exports = function huffmanCompress(numarr) {
+  // 使用固定权重的霍夫曼码表压缩字节数组；不执行加密。
+  if (!huffmanCodebook) huffmanCodebook = buildHuffmanCodebook(buildHuffmanTree());
   const ans = [];
   const len = numarr.length;
   let one = 0, two = 0;
   for (let i = 0; i < len; i++) {
-    const cfg = encryptConfig[0][numarr[i]];
+    const cfg = huffmanCodebook[0][numarr[i]];
     one = one << cfg.val | cfg.key;
     two += cfg.val;
     while (two >= 8) {
@@ -79,7 +79,7 @@ module.exports = function (numarr) {
     }
   }
   if (two > 0) {
-    ans.push(one << 8 - two | encryptConfig[1] >> two);
+    ans.push(one << 8 - two | huffmanCodebook[1] >> two);
   }
   return ans;
 }

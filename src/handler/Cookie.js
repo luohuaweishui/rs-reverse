@@ -5,13 +5,13 @@ const getBasearr = require('./basearr');
 
 const {
   numToNumarr4,
-  uuid,
+  crc32,
   ascii2string,
   numarrAddTime,
-  encryptMode1,
+  aesCbcEncrypt,
   numarrJoin,
-  numarr2string,
-  numarrEncrypt,
+  encodeRsBase64,
+  huffmanCompress,
   xor,
 } = parser;
 
@@ -28,9 +28,9 @@ module.exports = class {
   run() {
     const basearr = getBasearr(this.config, gv);
     logger.info(`basearr【${basearr.length}】: [${basearr}]`)
-    const basearrEncrypt = encryptMode1(
+    const basearrEncrypt = aesCbcEncrypt(
       xor(
-        numarrEncrypt(basearr),
+        huffmanCompress(basearr),
         gv.keys[2],
         16
       ),
@@ -46,10 +46,10 @@ module.exports = class {
       gv.config.adapt?.hasDebug ? basearrEncrypt.length >> 8 & 255 | 128 : undefined,
       basearrEncrypt,
     )
-    return '0' + numarr2string(
-      encryptMode1(
+    return '0' + encodeRsBase64(
+      aesCbcEncrypt(
         [
-          ...numToNumarr4(uuid(nextarr)),
+          ...numToNumarr4(crc32(nextarr)),
           ...nextarr
         ],
         numarrAddTime(gv.keys[16], this.config.runTime, this.config.random)[0],
@@ -61,10 +61,10 @@ module.exports = class {
 
   getCodeUid() {
     const mainFunctionCode = this.coder.code.slice(...this.coder.mainFunctionIdx);
-    const one = uuid(this.coder.functionsNameSort[ascii2string(gv.keys[33])].code);
+    const one = crc32(this.coder.functionsNameSort[ascii2string(gv.keys[33])].code);
     const len = parseInt(mainFunctionCode.length / 100);
     const start = len * ascii2string(gv.keys[34]);
-    const two = uuid(mainFunctionCode.substr(start, len))
+    const two = crc32(mainFunctionCode.substr(start, len))
     return (one ^ two) & 65535;
   }
 }
